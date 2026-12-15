@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-contacts
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamicontacts.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-contacts")
+  (:iri-base "https://itonami.cloud/ns/itonami-contacts#")
+
+  (class :itonami-contacts/ContactRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-contacts/DomainGovernedArtifact])
+    (:primary-key :itonami-contacts/entityId)
+    (:required [:itonami-contacts/entityId :itonami-contacts/displayName :itonami-contacts/emailAddress :itonami-contacts/phoneNumber :itonami-contacts/isActive :itonami-contacts/lastModifiedAt])
+    (:invariant "Every ContactRecord must have a non-empty emailAddress and isActive must be true before creation.")
+    (:meaning "S-form specification for contact record lifecycle"))
+
+  (class :itonami-contacts/ValidationRule
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-contacts/DomainGovernedArtifact])
+    (:primary-key :itonami-contacts/entityId)
+    (:required [:itonami-contacts/entityId :itonami-contacts/ruleName :itonami-contacts/targetField :itonami-contacts/ruleType :itonami-contacts/isEnabled :itonami-contacts/severity])
+    (:invariant "A ValidationRule with isEnabled=true must have severity between 1 and 5 inclusive.")
+    (:meaning "S-form specification for validation rule enforcement"))
+
+  (class :itonami-contacts/ModelDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-contacts/DomainGovernedArtifact])
+    (:primary-key :itonami-contacts/entityId)
+    (:required [:itonami-contacts/entityId :itonami-contacts/modelName :itonami-contacts/schemaVersion :itonami-contacts/fieldCount :itonami-contacts/isLocked])
+    (:invariant "A ModelDefinition with isLocked=true must not have its schemaVersion modified.")
+    (:meaning "S-form specification for model schema governance"))
+
+  (class :itonami-contacts/TestSuite
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-contacts/DomainGovernedArtifact])
+    (:primary-key :itonami-contacts/entityId)
+    (:required [:itonami-contacts/entityId :itonami-contacts/suiteName :itonami-contacts/testCount :itonami-contacts/passRate :itonami-contacts/lastRunAt :itonami-contacts/isPortable])
+    (:invariant "A TestSuite with isPortable=true must be runnable via test/run_portable.cljk.")
+    (:meaning "S-form specification for test execution tracking"))
+
+  (class :itonami-contacts/DependencyPin
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-contacts/DomainGovernedArtifact])
+    (:primary-key :itonami-contacts/entityId)
+    (:required [:itonami-contacts/entityId :itonami-contacts/artifactId :itonami-contacts/gitSha :itonami-contacts/depsRoot :itonami-contacts/isFloor :itonami-contacts/pinnedAt])
+    (:invariant "A DependencyPin with isFloor=true must have a non-empty gitSha matching a 40-character hex string.")
+    (:meaning "S-form specification for dependency floor enforcement"))
+
+  (relation :itonami-contacts/contactHasValidationRule
+    (:from :itonami-contacts/ContactRecord)
+    (:to :itonami-contacts/ValidationRule)
+    (:foreign-key :itonami-contacts/entityId))
+
+  (relation :itonami-contacts/modelDefinesValidationRule
+    (:from :itonami-contacts/ModelDefinition)
+    (:to :itonami-contacts/ValidationRule)
+    (:foreign-key :itonami-contacts/entityId))
+
+  (relation :itonami-contacts/testSuiteCoversModel
+    (:from :itonami-contacts/TestSuite)
+    (:to :itonami-contacts/ModelDefinition)
+    (:foreign-key :itonami-contacts/entityId))
+
+  (relation :itonami-contacts/dependencyPinSupportsModel
+    (:from :itonami-contacts/DependencyPin)
+    (:to :itonami-contacts/ModelDefinition)
+    (:foreign-key :itonami-contacts/entityId))
+
+  (relation :itonami-contacts/contactRecordBelongsToModel
+    (:from :itonami-contacts/ContactRecord)
+    (:to :itonami-contacts/ModelDefinition)
+    (:foreign-key :itonami-contacts/entityId))
+
+  (action :itonami-contacts/create-contact-record
+    (:target :itonami-contacts/ContactRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new contact record with validated fields."))
+
+  (action :itonami-contacts/toggle-validation-rule
+    (:target :itonami-contacts/ValidationRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enables or disables a validation rule."))
+
+  (action :itonami-contacts/bump-model-schema-version
+    (:target :itonami-contacts/ModelDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Increments the schema version of a model definition."))
+
+  (action :itonami-contacts/run-test-suite
+    (:target :itonami-contacts/TestSuite)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers execution of a test suite and updates pass rate."))
+
+  (action :itonami-contacts/pin-dependency-sha
+    (:target :itonami-contacts/DependencyPin)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the pinned git SHA for a dependency."))
+
+)
