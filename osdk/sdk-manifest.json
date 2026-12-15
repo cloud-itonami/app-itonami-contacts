@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-contacts-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiContacts",
+  "ontologySha256": "b0a2e40ed8204f4dd9487578f6949ea24654fac58f2eb7e6cb2a89aaa7b236e5",
+  "ontologyMetadataSha256": "610eeead2c236a0f88764a7df32afd278ada53dc391bbce75dfb72ca2b04bcde",
+  "sdkTreeSha256": "5894003ebc0141586ad971e72c21517a64b0df28c36232eae832ae6d2cd893a8",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "59c2f63d822eb803bb7326d0083bdcaac582c0ff4d7ffeb1df3c002637b56a93"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a0dad565f2893537362371a23893ad13e116bfc348abb75e4acba0570896b42b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "abc89cbf6e6a7e7ab577654fb66f833280d78158cfe8b296f45cda2b2b611afd"
+    },
+    {
+      "path": "sdk/ontology/actions/bumpModelSchemaVersion.ts",
+      "sha256": "e5f802c4fe50b497a67025ff9f3a3d4ee9c6893624c46e772534444011da774c"
+    },
+    {
+      "path": "sdk/ontology/actions/createContactRecord.ts",
+      "sha256": "a7587d5c0b77aa48f0e27dd4a85d605cefdcf80b0e295a0b73a7f02dbd2c8678"
+    },
+    {
+      "path": "sdk/ontology/actions/pinDependencySha.ts",
+      "sha256": "a9a04bd146d08c5992c195faf6ab17c3cce2641d004b6ac6aaceec6480bcf24f"
+    },
+    {
+      "path": "sdk/ontology/actions/runTestSuite.ts",
+      "sha256": "a8abb4e8640e162b2c53ef8a09db5f36945d4f58df49e512b853810e2960d1cc"
+    },
+    {
+      "path": "sdk/ontology/actions/toggleValidationRule.ts",
+      "sha256": "d7c4232f130950d93d4dbc4eb5af61b17c199d5af187ad356bf4600a38358eea"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "9054b356fb48b319941f32c51c215cb111c8e8a9e22addce8ddc8ce70f5ed3aa"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "90fa9af9526bbe266ec200a9d0ecf0789686f91edaa1f0fffd98bbea59ed9244"
+    },
+    {
+      "path": "sdk/ontology/objects/ContactRecord.ts",
+      "sha256": "c71ae16914ddfca53c330cd014da04ed358c384b2c41557c5354711fe12c2814"
+    },
+    {
+      "path": "sdk/ontology/objects/DependencyPin.ts",
+      "sha256": "03e3e25f9960c9fb8f79ba3eb8f686719864298223f793c7dcde94702b553190"
+    },
+    {
+      "path": "sdk/ontology/objects/ModelDefinition.ts",
+      "sha256": "4a8248dcc65f1e7e368ec94c67f45fd63ab67a0a3c065a19006eac665bed8403"
+    },
+    {
+      "path": "sdk/ontology/objects/TestSuite.ts",
+      "sha256": "c403b4337ab38119c5ef6059ec04ec30081447c34b3d6cc7a23545db5bb8e37d"
+    },
+    {
+      "path": "sdk/ontology/objects/ValidationRule.ts",
+      "sha256": "6c91b884e5230440bc27969c1f6ed3010433ae161d762999fc13319f3c3c8440"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
