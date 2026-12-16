@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace pinDependencySha {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactId: {
-      displayName: 'ArtifactId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -22,12 +22,6 @@ export namespace pinDependencySha {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    depsRoot: {
-      displayName: 'DepsRoot';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -38,17 +32,11 @@ export namespace pinDependencySha {
     entityId: {
       displayName: 'EntityId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    gitSha: {
-      displayName: 'GitSha';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,17 +47,53 @@ export namespace pinDependencySha {
       nullable: false;
       type: 'string';
     };
-    isFloor: {
-      displayName: 'IsFloor';
+    isLocked: {
+      displayName: 'IsLocked';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    pinnedAt: {
-      displayName: 'PinnedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    pinId: {
+      displayName: 'PinId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    pinnedSha: {
+      displayName: 'PinnedSha';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    pinTimestamp: {
+      displayName: 'PinTimestamp';
+      multiplicity: false;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ruleId: {
+      displayName: 'RuleId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceRepo: {
+      displayName: 'SourceRepo';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +110,36 @@ export namespace pinDependencySha {
   };
 
   /**
-   * Updates the pinned git SHA for a dependency.
+   * Pins a dependency to a specific commit SHA, locking the version for reproducible builds.
    */
   export interface Params {
-    readonly artifactId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly depsRoot: ActionParam.PrimitiveType<'string'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
+    readonly entityId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly gitSha: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isFloor?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isLocked?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly pinnedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pinId: ActionParam.PrimitiveType<'string'>;
+
+    readonly pinnedSha: ActionParam.PrimitiveType<'string'>;
+
+    readonly pinTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ruleId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceRepo: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace pinDependencySha {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the pinned git SHA for a dependency.
+     * Pins a dependency to a specific commit SHA, locking the version for reproducible builds.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: pinDependencySha.Params,
@@ -132,29 +164,33 @@ export namespace pinDependencySha {
 }
 
 /**
- * Updates the pinned git SHA for a dependency.
+ * Pins a dependency to a specific commit SHA, locking the version for reproducible builds.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} artifactId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} depsRoot
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"string">} [entityId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} gitSha
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isFloor]
- * @param {ActionParam.PrimitiveType<"timestamp">} [pinnedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isLocked]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} pinId
+ * @param {ActionParam.PrimitiveType<"string">} pinnedSha
+ * @param {ActionParam.PrimitiveType<"timestamp">} pinTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [ruleId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceRepo
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface pinDependencySha extends ActionDefinition<pinDependencySha.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'pinDependencySha';
-    description: 'Updates the pinned git SHA for a dependency.';
+    description: 'Pins a dependency to a specific commit SHA, locking the version for reproducible builds.';
     displayName: 'Pin Dependency SHA';
     modifiedEntities: {
       DependencyPin: {
