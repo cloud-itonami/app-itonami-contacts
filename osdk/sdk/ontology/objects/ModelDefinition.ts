@@ -1,10 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ValidationRule } from './ValidationRule.js';
-import type { TestSuite } from './TestSuite.js';
-import type { DependencyPin } from './DependencyPin.js';
 import type { ContactRecord } from './ContactRecord.js';
+import type { TestSuite } from './TestSuite.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,26 +18,33 @@ import type {
 
 export namespace ModelDefinition {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'fieldCount'
     | 'governanceStatus'
-    | 'isLocked'
+    | 'modelId'
     | 'modelName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'schemaVersion'
+    | 'statusLabel'
+    | 'suiteId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly belongsToModel: $SingleLinkAccessor<ContactRecord>;
-    readonly coveringSuite: $SingleLinkAccessor<TestSuite>;
-    readonly definedRules: ValidationRule.ObjectSet;
-    readonly supportingPin: $SingleLinkAccessor<DependencyPin>;
+    readonly contactRecords: ContactRecord.ObjectSet;
+    readonly testSuite: $SingleLinkAccessor<TestSuite>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,21 +60,9 @@ export namespace ModelDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FieldCount'
-     */
-    readonly fieldCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +72,9 @@ export namespace ModelDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'IsLocked'
+     *   display name: 'ModelId'
      */
-    readonly isLocked: $PropType['boolean'] | undefined;
+    readonly modelId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -91,9 +84,33 @@ export namespace ModelDefinition {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SchemaVersion'
      */
-    readonly schemaVersion: $PropType['string'] | undefined;
+    readonly schemaVersion: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusLabel'
+     */
+    readonly statusLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SuiteId'
+     */
+    readonly suiteId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -127,16 +144,16 @@ export interface ModelDefinition extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ModelDefinition';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'modelId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ModelDefinition.ObjectSet;
     props: ModelDefinition.Props;
     linksType: ModelDefinition.Links;
     strictProps: ModelDefinition.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'modelId';
     apiName: 'ModelDefinition';
-    description: 'A schema or model definition as declared in src/contacts/model.cljk.';
+    description: 'A Kotoba CLJC model definition governing the structure and behavior of contact records within the Itonami domain.';
     displayName: 'Model Definition';
     icon: {
       type: 'blueprint';
@@ -145,21 +162,25 @@ export interface ModelDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      belongsToModel: $ObjectMetadata.Link<ContactRecord, false>;
-      coveringSuite: $ObjectMetadata.Link<TestSuite, false>;
-      definedRules: $ObjectMetadata.Link<ValidationRule, true>;
-      supportingPin: $ObjectMetadata.Link<DependencyPin, false>;
+      contactRecords: $ObjectMetadata.Link<ContactRecord, true>;
+      testSuite: $ObjectMetadata.Link<TestSuite, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'modelId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,21 +196,9 @@ export interface ModelDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FieldCount'
-       */
-      fieldCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,9 +208,9 @@ export interface ModelDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsLocked'
+       *   display name: 'ModelId'
        */
-      isLocked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      modelId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,9 +220,33 @@ export interface ModelDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SchemaVersion'
        */
-      schemaVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      schemaVersion: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusLabel'
+       */
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SuiteId'
+       */
+      suiteId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -229,7 +262,7 @@ export interface ModelDefinition extends $ObjectTypeDefinition {
     };
     rid: 'ri.ModelDefinition';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'modelId';
     type: 'object';
     visibility: undefined;
   };
@@ -239,7 +272,7 @@ export const ModelDefinition = {
   type: 'object',
   apiName: 'ModelDefinition',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'modelId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ModelDefinition',

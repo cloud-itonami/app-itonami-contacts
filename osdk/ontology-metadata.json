@@ -2,7 +2,7 @@
   "actionTypes": {
     "bump-model-schema-version": {
       "apiName": "bump-model-schema-version",
-      "description": "Increments the schema version of a model definition.",
+      "description": "Increments the schema version of a model definition and recomputes the validation digest.",
       "displayName": "Bump Model Schema Version",
       "operations": [
         {
@@ -11,12 +11,215 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "modelId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ModelId",
+          "required": true,
+          "typeClasses": []
+        },
+        "modelName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ModelName",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemaVersion": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SchemaVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "suiteId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SuiteId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.bump-model-schema-version",
+      "status": "ACTIVE"
+    },
+    "create-contact-record": {
+      "apiName": "create-contact-record",
+      "description": "Creates a new governed contact record with initial validation digest and execution mode assignment.",
+      "displayName": "Create Contact Record",
+      "operations": [
+        {
+          "objectTypeApiName": "ContactRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "displayName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DisplayName",
           "required": true,
           "typeClasses": []
         },
@@ -65,14 +268,199 @@
             }
           }
         },
-        "fieldCount": {
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "lastModified": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastModified",
+          "required": true,
+          "typeClasses": []
+        },
+        "modelId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ModelId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "recordWeight": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RecordWeight",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ruleId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RuleId",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemaVersion": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "FieldCount",
+          "displayName": "SchemaVersion",
           "required": true,
           "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.create-contact-record",
+      "status": "ACTIVE"
+    },
+    "pin-dependency-sha": {
+      "apiName": "pin-dependency-sha",
+      "description": "Pins a dependency to a specific commit SHA, locking the version for reproducible builds.",
+      "displayName": "Pin Dependency SHA",
+      "operations": [
+        {
+          "objectTypeApiName": "DependencyPin",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": false,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
         },
         "governanceStatus": {
           "dataType": {
@@ -118,356 +506,67 @@
           "required": false,
           "typeClasses": []
         },
-        "modelName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ModelName",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "schemaVersion": {
+        "pinId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SchemaVersion",
+          "displayName": "PinId",
           "required": true,
           "typeClasses": []
         },
-        "updatedAt": {
+        "pinTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "UpdatedAt",
+          "displayName": "PinTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "pinnedSha": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PinnedSha",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "validationDigest": {
+        "ruleId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.bump-model-schema-version",
-      "status": "ACTIVE"
-    },
-    "create-contact-record": {
-      "apiName": "create-contact-record",
-      "description": "Creates a new contact record with validated fields.",
-      "displayName": "Create Contact Record",
-      "operations": [
-        {
-          "objectTypeApiName": "ContactRecord",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "displayName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DisplayName",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "emailAddress": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EmailAddress",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isActive": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsActive",
+          "displayName": "RuleId",
           "required": false,
           "typeClasses": []
         },
-        "lastModifiedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastModifiedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "phoneNumber": {
+        "sourceRepo": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PhoneNumber",
+          "displayName": "SourceRepo",
           "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.create-contact-record",
-      "status": "ACTIVE"
-    },
-    "pin-dependency-sha": {
-      "apiName": "pin-dependency-sha",
-      "description": "Updates the pinned git SHA for a dependency.",
-      "displayName": "Pin Dependency SHA",
-      "operations": [
-        {
-          "objectTypeApiName": "DependencyPin",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "artifactId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ArtifactId",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "depsRoot": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DepsRoot",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "gitSha": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GitSha",
-          "required": true,
-          "typeClasses": []
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isFloor": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsFloor",
-          "required": false,
-          "typeClasses": []
-        },
-        "pinnedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "PinnedAt",
-          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -494,7 +593,7 @@
     },
     "run-test-suite": {
       "apiName": "run-test-suite",
-      "description": "Triggers execution of a test suite and updates pass rate.",
+      "description": "Executes the test suite against the current model definition and updates pass rate and last run timestamp.",
       "displayName": "Run Test Suite",
       "operations": [
         {
@@ -503,6 +602,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -518,15 +626,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -592,21 +691,30 @@
             }
           }
         },
-        "isPortable": {
+        "isBlocking": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPortable",
+          "displayName": "IsBlocking",
           "required": false,
           "typeClasses": []
         },
-        "lastRunAt": {
+        "lastRun": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastRunAt",
+          "displayName": "LastRun",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -619,6 +727,24 @@
           "required": true,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "suiteId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SuiteId",
+          "required": true,
+          "typeClasses": []
+        },
         "suiteName": {
           "dataType": {
             "type": "string"
@@ -628,12 +754,12 @@
           "required": true,
           "typeClasses": []
         },
-        "testCount": {
+        "totalTests": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "TestCount",
+          "displayName": "TotalTests",
           "required": true,
           "typeClasses": []
         },
@@ -661,7 +787,7 @@
     },
     "toggle-validation-rule": {
       "apiName": "toggle-validation-rule",
-      "description": "Enables or disables a validation rule.",
+      "description": "Enables or disables a validation rule, recording the toggle timestamp and updating the enabled state.",
       "displayName": "Toggle Validation Rule",
       "operations": [
         {
@@ -670,6 +796,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -685,15 +820,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -765,7 +891,52 @@
           },
           "description": "",
           "displayName": "IsEnabled",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastToggled": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastToggled",
           "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "ruleExpression": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RuleExpression",
+          "required": true,
+          "typeClasses": []
+        },
+        "ruleId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RuleId",
+          "required": true,
           "typeClasses": []
         },
         "ruleName": {
@@ -777,15 +948,6 @@
           "required": true,
           "typeClasses": []
         },
-        "ruleType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RuleType",
-          "required": true,
-          "typeClasses": []
-        },
         "severity": {
           "dataType": {
             "type": "integer"
@@ -793,15 +955,6 @@
           "description": "",
           "displayName": "Severity",
           "required": false,
-          "typeClasses": []
-        },
-        "targetField": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetField",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -829,117 +982,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-contacts under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ContactRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,19 +1093,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "validationRules",
+          "apiName": "dependencyPins",
           "cardinality": "MANY",
-          "displayName": "validationRules",
-          "linkTypeRid": "ri.ContactRecord.contact-has-validation-rule.ValidationRule",
+          "displayName": "dependencyPins",
+          "linkTypeRid": "ri.ContactRecord.contact-record-has-dependency-pin.DependencyPin",
+          "objectTypeApiName": "DependencyPin",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "modelDefinition",
+          "cardinality": "ONE",
+          "displayName": "modelDefinition",
+          "foreignKeyPropertyApiName": "modelId",
+          "linkTypeRid": "ri.ModelDefinition.model-definition-contains-contact-record.ContactRecord",
+          "objectTypeApiName": "ModelDefinition",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "validationRule",
+          "cardinality": "ONE",
+          "displayName": "validationRule",
+          "foreignKeyPropertyApiName": "ruleId",
+          "linkTypeRid": "ri.ValidationRule.validation-rule-applies-to-contact-record.ContactRecord",
           "objectTypeApiName": "ValidationRule",
           "status": "ACTIVE"
         },
         {
-          "apiName": "definedByModels",
-          "cardinality": "MANY",
-          "displayName": "definedByModels",
-          "linkTypeRid": "ri.ContactRecord.contact-record-belongs-to-model.ModelDefinition",
-          "objectTypeApiName": "ModelDefinition",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.app-itonami-contacts-to-repository-anchor.ContactRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-itonami-contacts-to-canonical-parent.ContactRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -968,7 +1141,7 @@
         "aliases": [],
         "apiName": "ContactRecord",
         "datasources": [],
-        "description": "A single contact entry managed by the itonami contacts application.",
+        "description": "A governed contact record within the Itonami contacts model, representing a single entity entry with validation and dependency tracking.",
         "displayName": "Contact Record",
         "icon": {
           "color": "#2D72D2",
@@ -978,6 +1151,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ContactRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1008,18 +1193,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ContactRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "emailAddress": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EmailAddress",
-            "rid": "ri.ContactRecord.emailAddress",
             "status": {
               "type": "active"
             },
@@ -1062,36 +1235,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsActive",
-            "rid": "ri.ContactRecord.isActive",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastModifiedAt": {
+          "lastModified": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastModifiedAt",
-            "rid": "ri.ContactRecord.lastModifiedAt",
+            "displayName": "LastModified",
+            "rid": "ri.ContactRecord.lastModified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "phoneNumber": {
+          "modelId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PhoneNumber",
-            "rid": "ri.ContactRecord.phoneNumber",
+            "displayName": "ModelId",
+            "rid": "ri.ContactRecord.modelId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ContactRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordWeight": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RecordWeight",
+            "rid": "ri.ContactRecord.recordWeight",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ContactRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ruleId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RuleId",
+            "rid": "ri.ContactRecord.ruleId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemaVersion": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SchemaVersion",
+            "rid": "ri.ContactRecord.schemaVersion",
             "status": {
               "type": "active"
             },
@@ -1132,7 +1353,7 @@
     "DependencyPin": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1141,11 +1362,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "supportedModels",
-          "cardinality": "MANY",
-          "displayName": "supportedModels",
-          "linkTypeRid": "ri.DependencyPin.dependency-pin-supports-model.ModelDefinition",
-          "objectTypeApiName": "ModelDefinition",
+          "apiName": "contactRecords",
+          "cardinality": "ONE",
+          "displayName": "contactRecords",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ContactRecord.contact-record-has-dependency-pin.DependencyPin",
+          "objectTypeApiName": "ContactRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "validationRule",
+          "cardinality": "ONE",
+          "displayName": "validationRule",
+          "foreignKeyPropertyApiName": "ruleId",
+          "linkTypeRid": "ri.ValidationRule.validation-rule-constrains-dependency-pin.DependencyPin",
+          "objectTypeApiName": "ValidationRule",
           "status": "ACTIVE"
         }
       ],
@@ -1153,7 +1384,7 @@
         "aliases": [],
         "apiName": "DependencyPin",
         "datasources": [],
-        "description": "A pinned dependency declaration from deps.edn with explicit SHA floor.",
+        "description": "A pinned dependency reference used to lock external library or module versions within the Itonami contacts model.",
         "displayName": "Dependency Pin",
         "icon": {
           "color": "#2D72D2",
@@ -1161,14 +1392,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "pinId",
         "properties": {
-          "artifactId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactId",
-            "rid": "ri.DependencyPin.artifactId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DependencyPin.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1181,18 +1412,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.DependencyPin.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "depsRoot": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DepsRoot",
-            "rid": "ri.DependencyPin.depsRoot",
             "status": {
               "type": "active"
             },
@@ -1235,18 +1454,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gitSha": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GitSha",
-            "rid": "ri.DependencyPin.gitSha",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1259,24 +1466,96 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFloor": {
+          "isLocked": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsFloor",
-            "rid": "ri.DependencyPin.isFloor",
+            "displayName": "IsLocked",
+            "rid": "ri.DependencyPin.isLocked",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pinnedAt": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DependencyPin.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pinId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PinId",
+            "rid": "ri.DependencyPin.pinId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pinTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "PinnedAt",
-            "rid": "ri.DependencyPin.pinnedAt",
+            "displayName": "PinTimestamp",
+            "rid": "ri.DependencyPin.pinTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pinnedSha": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PinnedSha",
+            "rid": "ri.DependencyPin.pinnedSha",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DependencyPin.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ruleId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RuleId",
+            "rid": "ri.DependencyPin.ruleId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceRepo": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceRepo",
+            "rid": "ri.DependencyPin.sourceRepo",
             "status": {
               "type": "active"
             },
@@ -1310,14 +1589,14 @@
         },
         "rid": "ri.DependencyPin",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "pinId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ModelDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1326,38 +1605,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "definedRules",
+          "apiName": "contactRecords",
           "cardinality": "MANY",
-          "displayName": "definedRules",
-          "linkTypeRid": "ri.ModelDefinition.model-defines-validation-rule.ValidationRule",
-          "objectTypeApiName": "ValidationRule",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "coveringSuite",
-          "cardinality": "ONE",
-          "displayName": "coveringSuite",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TestSuite.test-suite-covers-model.ModelDefinition",
-          "objectTypeApiName": "TestSuite",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "supportingPin",
-          "cardinality": "ONE",
-          "displayName": "supportingPin",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DependencyPin.dependency-pin-supports-model.ModelDefinition",
-          "objectTypeApiName": "DependencyPin",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "belongsToModel",
-          "cardinality": "ONE",
-          "displayName": "belongsToModel",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ContactRecord.contact-record-belongs-to-model.ModelDefinition",
+          "displayName": "contactRecords",
+          "linkTypeRid": "ri.ModelDefinition.model-definition-contains-contact-record.ContactRecord",
           "objectTypeApiName": "ContactRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "testSuite",
+          "cardinality": "ONE",
+          "displayName": "testSuite",
+          "foreignKeyPropertyApiName": "suiteId",
+          "linkTypeRid": "ri.TestSuite.test-suite-validates-model-definition.ModelDefinition",
+          "objectTypeApiName": "TestSuite",
           "status": "ACTIVE"
         }
       ],
@@ -1365,7 +1626,7 @@
         "aliases": [],
         "apiName": "ModelDefinition",
         "datasources": [],
-        "description": "A schema or model definition as declared in src/contacts/model.cljk.",
+        "description": "A Kotoba CLJC model definition governing the structure and behavior of contact records within the Itonami domain.",
         "displayName": "Model Definition",
         "icon": {
           "color": "#2D72D2",
@@ -1373,8 +1634,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "modelId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ModelDefinition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1399,36 +1672,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.ModelDefinition.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ExecutionMode",
             "rid": "ri.ModelDefinition.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "fieldCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FieldCount",
-            "rid": "ri.ModelDefinition.fieldCount",
             "status": {
               "type": "active"
             },
@@ -1447,12 +1696,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isLocked": {
+          "modelId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsLocked",
-            "rid": "ri.ModelDefinition.isLocked",
+            "displayName": "ModelId",
+            "rid": "ri.ModelDefinition.modelId",
             "status": {
               "type": "active"
             },
@@ -1471,12 +1720,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "schemaVersion": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ModelDefinition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ModelDefinition.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemaVersion": {
+            "dataType": {
+              "type": "integer"
+            },
             "displayName": "SchemaVersion",
             "rid": "ri.ModelDefinition.schemaVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.ModelDefinition.statusLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "suiteId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SuiteId",
+            "rid": "ri.ModelDefinition.suiteId",
             "status": {
               "type": "active"
             },
@@ -1510,14 +1807,14 @@
         },
         "rid": "ri.ModelDefinition",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "modelId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "TestSuite": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1526,10 +1823,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "coveredModels",
+          "apiName": "validatedModelDefinitions",
           "cardinality": "MANY",
-          "displayName": "coveredModels",
-          "linkTypeRid": "ri.TestSuite.test-suite-covers-model.ModelDefinition",
+          "displayName": "validatedModelDefinitions",
+          "linkTypeRid": "ri.TestSuite.test-suite-validates-model-definition.ModelDefinition",
           "objectTypeApiName": "ModelDefinition",
           "status": "ACTIVE"
         }
@@ -1538,7 +1835,7 @@
         "aliases": [],
         "apiName": "TestSuite",
         "datasources": [],
-        "description": "A collection of test cases from the test/contacts directory.",
+        "description": "A Kotoba test suite definition used to validate contact model behavior and dependency integrity.",
         "displayName": "Test Suite",
         "icon": {
           "color": "#2D72D2",
@@ -1546,8 +1843,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "suiteId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TestSuite.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1566,18 +1875,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.TestSuite.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.TestSuite.entityId",
             "status": {
               "type": "active"
             },
@@ -1608,24 +1905,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPortable": {
+          "isBlocking": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPortable",
-            "rid": "ri.TestSuite.isPortable",
+            "displayName": "IsBlocking",
+            "rid": "ri.TestSuite.isBlocking",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastRunAt": {
+          "lastRun": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastRunAt",
-            "rid": "ri.TestSuite.lastRunAt",
+            "displayName": "LastRun",
+            "rid": "ri.TestSuite.lastRun",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TestSuite.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1644,6 +1953,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TestSuite.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "suiteId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SuiteId",
+            "rid": "ri.TestSuite.suiteId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "suiteName": {
             "dataType": {
               "type": "string"
@@ -1656,12 +1989,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "testCount": {
+          "totalTests": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "TestCount",
-            "rid": "ri.TestSuite.testCount",
+            "displayName": "TotalTests",
+            "rid": "ri.TestSuite.totalTests",
             "status": {
               "type": "active"
             },
@@ -1695,14 +2028,14 @@
         },
         "rid": "ri.TestSuite",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "suiteId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ValidationRule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1711,21 +2044,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "appliedToContact",
-          "cardinality": "ONE",
-          "displayName": "appliedToContact",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ContactRecord.contact-has-validation-rule.ValidationRule",
+          "apiName": "appliedContactRecords",
+          "cardinality": "MANY",
+          "displayName": "appliedContactRecords",
+          "linkTypeRid": "ri.ValidationRule.validation-rule-applies-to-contact-record.ContactRecord",
           "objectTypeApiName": "ContactRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "definingModel",
-          "cardinality": "ONE",
-          "displayName": "definingModel",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ModelDefinition.model-defines-validation-rule.ValidationRule",
-          "objectTypeApiName": "ModelDefinition",
+          "apiName": "constrainedDependencyPins",
+          "cardinality": "MANY",
+          "displayName": "constrainedDependencyPins",
+          "linkTypeRid": "ri.ValidationRule.validation-rule-constrains-dependency-pin.DependencyPin",
+          "objectTypeApiName": "DependencyPin",
           "status": "ACTIVE"
         }
       ],
@@ -1733,7 +2064,7 @@
         "aliases": [],
         "apiName": "ValidationRule",
         "datasources": [],
-        "description": "A rule defining how contact fields should be validated per src/contacts/validate.cljk.",
+        "description": "A governed validation rule that constrains contact records, model definitions, or dependency pins within the Itonami ontology.",
         "displayName": "Validation Rule",
         "icon": {
           "color": "#2D72D2",
@@ -1741,8 +2072,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "entityId",
+        "primaryKey": "ruleId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ValidationRule.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1761,18 +2104,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.ValidationRule.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.ValidationRule.entityId",
             "status": {
               "type": "active"
             },
@@ -1815,6 +2146,66 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "lastToggled": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastToggled",
+            "rid": "ri.ValidationRule.lastToggled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ValidationRule.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ValidationRule.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ruleExpression": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RuleExpression",
+            "rid": "ri.ValidationRule.ruleExpression",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ruleId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RuleId",
+            "rid": "ri.ValidationRule.ruleId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "ruleName": {
             "dataType": {
               "type": "string"
@@ -1827,36 +2218,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ruleType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RuleType",
-            "rid": "ri.ValidationRule.ruleType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "severity": {
             "dataType": {
               "type": "integer"
             },
             "displayName": "Severity",
             "rid": "ri.ValidationRule.severity",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetField": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TargetField",
-            "rid": "ri.ValidationRule.targetField",
             "status": {
               "type": "active"
             },
@@ -1890,57 +2257,179 @@
         },
         "rid": "ri.ValidationRule",
         "status": "ACTIVE",
-        "titleProperty": "entityId"
+        "titleProperty": "ruleId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "appItonamiContactsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "appItonamiContactsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.app-itonami-contacts-to-repository-anchor.ContactRecord",
+          "objectTypeApiName": "ContactRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "appItonamiContactsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "appItonamiContactsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-itonami-contacts-to-canonical-parent.ContactRecord",
+          "objectTypeApiName": "ContactRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiContacts",
-    "description": "Ontology for managing contact records, validation rules, and model definitions within the kotoba-lang contacts portable CLJC application.",
+    "description": "Governed ontology for the Itonami contacts model, covering contact records, dependency pins, model definitions, test suites, and validation rules with Kotoba S-form OaC constraints.",
     "displayName": "Itonami Contacts Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-contacts-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -17,24 +17,33 @@ import type {
 
 export namespace TestSuite {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPortable'
-    | 'lastRunAt'
+    | 'isBlocking'
+    | 'lastRun'
+    | 'ontologyVerificationState'
     | 'passRate'
+    | 'repositoryAnchorId'
+    | 'suiteId'
     | 'suiteName'
-    | 'testCount'
+    | 'totalTests'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredModels: ModelDefinition.ObjectSet;
+    readonly validatedModelDefinitions: ModelDefinition.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,12 +59,6 @@ export namespace TestSuite {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -68,15 +71,21 @@ export namespace TestSuite {
     /**
      *   property status: active
      *
-     *   display name: 'IsPortable'
+     *   display name: 'IsBlocking'
      */
-    readonly isPortable: $PropType['boolean'] | undefined;
+    readonly isBlocking: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastRunAt'
+     *   display name: 'LastRun'
      */
-    readonly lastRunAt: $PropType['timestamp'] | undefined;
+    readonly lastRun: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +95,27 @@ export namespace TestSuite {
     /**
      *   property status: active
      *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SuiteId'
+     */
+    readonly suiteId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'SuiteName'
      */
     readonly suiteName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestCount'
+     *   display name: 'TotalTests'
      */
-    readonly testCount: $PropType['integer'] | undefined;
+    readonly totalTests: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface TestSuite extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'TestSuite';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'suiteId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: TestSuite.ObjectSet;
     props: TestSuite.Props;
     linksType: TestSuite.Links;
     strictProps: TestSuite.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'suiteId';
     apiName: 'TestSuite';
-    description: 'A collection of test cases from the test/contacts directory.';
+    description: 'A Kotoba test suite definition used to validate contact model behavior and dependency integrity.';
     displayName: 'Test Suite';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface TestSuite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredModels: $ObjectMetadata.Link<ModelDefinition, true>;
+      validatedModelDefinitions: $ObjectMetadata.Link<ModelDefinition, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'suiteId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,12 +200,6 @@ export interface TestSuite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -191,15 +212,21 @@ export interface TestSuite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPortable'
+       *   display name: 'IsBlocking'
        */
-      isPortable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastRunAt'
+       *   display name: 'LastRun'
        */
-      lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastRun: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +236,27 @@ export interface TestSuite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SuiteId'
+       */
+      suiteId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SuiteName'
        */
       suiteName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestCount'
+       *   display name: 'TotalTests'
        */
-      testCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      totalTests: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface TestSuite extends $ObjectTypeDefinition {
     };
     rid: 'ri.TestSuite';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'suiteId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const TestSuite = {
   type: 'object',
   apiName: 'TestSuite',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'suiteId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.TestSuite',

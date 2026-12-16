@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace toggleValidationRule {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,12 +28,6 @@ export namespace toggleValidationRule {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -44,17 +44,41 @@ export namespace toggleValidationRule {
     isEnabled: {
       displayName: 'IsEnabled';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    ruleName: {
-      displayName: 'RuleName';
+    lastToggled: {
+      displayName: 'LastToggled';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ruleExpression: {
+      displayName: 'RuleExpression';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    ruleType: {
-      displayName: 'RuleType';
+    ruleId: {
+      displayName: 'RuleId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ruleName: {
+      displayName: 'RuleName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -64,12 +88,6 @@ export namespace toggleValidationRule {
       multiplicity: false;
       nullable: true;
       type: 'integer';
-    };
-    targetField: {
-      displayName: 'TargetField';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +104,34 @@ export namespace toggleValidationRule {
   };
 
   /**
-   * Enables or disables a validation rule.
+   * Enables or disables a validation rule, recording the toggle timestamp and updating the enabled state.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isEnabled: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly lastToggled?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ruleExpression: ActionParam.PrimitiveType<'string'>;
+
+    readonly ruleId: ActionParam.PrimitiveType<'string'>;
 
     readonly ruleName: ActionParam.PrimitiveType<'string'>;
 
-    readonly ruleType: ActionParam.PrimitiveType<'string'>;
-
     readonly severity?: ActionParam.PrimitiveType<'integer'> | null;
-
-    readonly targetField: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace toggleValidationRule {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Enables or disables a validation rule.
+     * Enables or disables a validation rule, recording the toggle timestamp and updating the enabled state.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: toggleValidationRule.Params,
@@ -132,29 +156,32 @@ export namespace toggleValidationRule {
 }
 
 /**
- * Enables or disables a validation rule.
+ * Enables or disables a validation rule, recording the toggle timestamp and updating the enabled state.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEnabled]
+ * @param {ActionParam.PrimitiveType<"boolean">} isEnabled
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastToggled]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} ruleExpression
+ * @param {ActionParam.PrimitiveType<"string">} ruleId
  * @param {ActionParam.PrimitiveType<"string">} ruleName
- * @param {ActionParam.PrimitiveType<"string">} ruleType
  * @param {ActionParam.PrimitiveType<"integer">} [severity]
- * @param {ActionParam.PrimitiveType<"string">} targetField
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface toggleValidationRule extends ActionDefinition<toggleValidationRule.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'toggleValidationRule';
-    description: 'Enables or disables a validation rule.';
+    description: 'Enables or disables a validation rule, recording the toggle timestamp and updating the enabled state.';
     displayName: 'Toggle Validation Rule';
     modifiedEntities: {
       ValidationRule: {

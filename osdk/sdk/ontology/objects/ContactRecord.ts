@@ -1,8 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ValidationRule } from './ValidationRule.js';
+import type { DependencyPin } from './DependencyPin.js';
 import type { ModelDefinition } from './ModelDefinition.js';
+import type { ValidationRule } from './ValidationRule.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +21,38 @@ import type {
 
 export namespace ContactRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'displayName'
     | 'egressPermitted'
-    | 'emailAddress'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastModifiedAt'
-    | 'phoneNumber'
+    | 'lastModified'
+    | 'modelId'
+    | 'ontologyVerificationState'
+    | 'recordWeight'
+    | 'repositoryAnchorId'
+    | 'ruleId'
+    | 'schemaVersion'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly definedByModels: ModelDefinition.ObjectSet;
-    readonly validationRules: ValidationRule.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly dependencyPins: DependencyPin.ObjectSet;
+    readonly modelDefinition: $SingleLinkAccessor<ModelDefinition>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly validationRule: $SingleLinkAccessor<ValidationRule>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +74,6 @@ export namespace ContactRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EmailAddress'
-     */
-    readonly emailAddress: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
@@ -82,21 +92,45 @@ export namespace ContactRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'LastModified'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly lastModified: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'ModelId'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly modelId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhoneNumber'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phoneNumber: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RecordWeight'
+     */
+    readonly recordWeight: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RuleId'
+     */
+    readonly ruleId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemaVersion'
+     */
+    readonly schemaVersion: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +173,7 @@ export interface ContactRecord extends $ObjectTypeDefinition {
     strictProps: ContactRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ContactRecord';
-    description: 'A single contact entry managed by the itonami contacts application.';
+    description: 'A governed contact record within the Itonami contacts model, representing a single entity entry with validation and dependency tracking.';
     displayName: 'Contact Record';
     icon: {
       type: 'blueprint';
@@ -148,19 +182,28 @@ export interface ContactRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      definedByModels: $ObjectMetadata.Link<ModelDefinition, true>;
-      validationRules: $ObjectMetadata.Link<ValidationRule, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      dependencyPins: $ObjectMetadata.Link<DependencyPin, true>;
+      modelDefinition: $ObjectMetadata.Link<ModelDefinition, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      validationRule: $ObjectMetadata.Link<ValidationRule, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +225,6 @@ export interface ContactRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EmailAddress'
-       */
-      emailAddress: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
@@ -206,21 +243,45 @@ export interface ContactRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'LastModified'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'ModelId'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      modelId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhoneNumber'
+       *   display name: 'OntologyVerificationState'
        */
-      phoneNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RecordWeight'
+       */
+      recordWeight: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RuleId'
+       */
+      ruleId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemaVersion'
+       */
+      schemaVersion: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ModelDefinition } from './ModelDefinition.js';
+import type { ContactRecord } from './ContactRecord.js';
+import type { ValidationRule } from './ValidationRule.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,42 +18,41 @@ import type {
 
 export namespace DependencyPin {
   export type PropertyKeys =
-    | 'artifactId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'depsRoot'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'gitSha'
     | 'governanceStatus'
-    | 'isFloor'
-    | 'pinnedAt'
+    | 'isLocked'
+    | 'ontologyVerificationState'
+    | 'pinId'
+    | 'pinnedSha'
+    | 'pinTimestamp'
+    | 'repositoryAnchorId'
+    | 'ruleId'
+    | 'sourceRepo'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly supportedModels: ModelDefinition.ObjectSet;
+    readonly contactRecords: $SingleLinkAccessor<ContactRecord>;
+    readonly validationRule: $SingleLinkAccessor<ValidationRule>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly artifactId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DepsRoot'
-     */
-    readonly depsRoot: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,7 +64,7 @@ export namespace DependencyPin {
      *
      *   display name: 'EntityId'
      */
-    readonly entityId: $PropType['string'];
+    readonly entityId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +74,57 @@ export namespace DependencyPin {
     /**
      *   property status: active
      *
-     *   display name: 'GitSha'
-     */
-    readonly gitSha: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsFloor'
+     *   display name: 'IsLocked'
      */
-    readonly isFloor: $PropType['boolean'] | undefined;
+    readonly isLocked: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PinnedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pinnedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PinId'
+     */
+    readonly pinId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'PinnedSha'
+     */
+    readonly pinnedSha: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PinTimestamp'
+     */
+    readonly pinTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RuleId'
+     */
+    readonly ruleId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceRepo'
+     */
+    readonly sourceRepo: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +158,16 @@ export interface DependencyPin extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DependencyPin';
-  primaryKeyApiName: 'entityId';
+  primaryKeyApiName: 'pinId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DependencyPin.ObjectSet;
     props: DependencyPin.Props;
     linksType: DependencyPin.Links;
     strictProps: DependencyPin.StrictProps;
-    requiredProps: 'entityId';
+    requiredProps: 'pinId';
     apiName: 'DependencyPin';
-    description: 'A pinned dependency declaration from deps.edn with explicit SHA floor.';
+    description: 'A pinned dependency reference used to lock external library or module versions within the Itonami contacts model.';
     displayName: 'Dependency Pin';
     icon: {
       type: 'blueprint';
@@ -146,36 +176,31 @@ export interface DependencyPin extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supportedModels: $ObjectMetadata.Link<ModelDefinition, true>;
+      contactRecords: $ObjectMetadata.Link<ContactRecord, false>;
+      validationRule: $ObjectMetadata.Link<ValidationRule, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'pinId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactId'
+       *   display name: 'CanonicalTargetId'
        */
-      artifactId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DepsRoot'
-       */
-      depsRoot: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,7 +212,7 @@ export interface DependencyPin extends $ObjectTypeDefinition {
        *
        *   display name: 'EntityId'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +222,57 @@ export interface DependencyPin extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GitSha'
-       */
-      gitSha: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsFloor'
+       *   display name: 'IsLocked'
        */
-      isFloor: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isLocked: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PinnedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      pinnedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PinId'
+       */
+      pinId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PinnedSha'
+       */
+      pinnedSha: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PinTimestamp'
+       */
+      pinTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RuleId'
+       */
+      ruleId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceRepo'
+       */
+      sourceRepo: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +288,7 @@ export interface DependencyPin extends $ObjectTypeDefinition {
     };
     rid: 'ri.DependencyPin';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'pinId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +298,7 @@ export const DependencyPin = {
   type: 'object',
   apiName: 'DependencyPin',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'pinId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DependencyPin',
